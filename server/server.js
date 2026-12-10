@@ -1,10 +1,14 @@
 /**
  * Express server for the Alan Turing conversational experience.
  * Set up the same way as the Week 9 lab: cors + express.json, port 3001.
+ * Routes follow docs/api-contract.md; conversation rules live in engine.js.
  * @module server
  */
 import express from "express";
 import cors from "cors";
+import fs from "fs";
+import crypto from "crypto";
+import { startConversation, applyChoice, toBotMessage } from "./engine.js";
 
 const app = express();
 const PORT = 3001;
@@ -12,12 +16,76 @@ const PORT = 3001;
 app.use(cors());
 app.use(express.json());
 
+// Load the dialogue from disk (Week 8 lab pattern)
+const dialogue = JSON.parse(fs.readFileSync("./data/turing.json", "utf8"));
+
+// Conversations in memory: id -> { state, history }
+const conversations = new Map();
+
 // ----------------------------------------------------
 // GET /api/health
 // Lets the client check the server is online
 // ----------------------------------------------------
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
+});
+
+// ----------------------------------------------------
+// POST /api/conversation
+// Start a new conversation with Turing
+// ----------------------------------------------------
+app.post("/api/conversation", (req, res) => {
+  const id = crypto.randomUUID();
+  const state = startConversation(dialogue);
+  const message = toBotMessage(dialogue, state);
+  conversations.set(id, { state, history: [{ sender: "turing", text: message.text }] });
+  res.status(201).json({ id, message, trust: state.trust });
+});
+
+// ----------------------------------------------------
+// GET /api/conversation/:id
+// Resume a conversation (e.g. after a page refresh)
+// ----------------------------------------------------
+app.get("/api/conversation/:id", (req, res) => {
+  const convo = conversations.get(req.params.id);
+  if (!convo) {
+    return res.status(404).json({ error: "Conversation not found" });
+  }
+  res.json({ message: toBotMessage(dialogue, convo.state), trust: convo.state.trust, history: convo.history });
+});
+
+// ----------------------------------------------------
+// POST /api/conversation/:id/choice
+// Apply the user's choice and return Turing's reply
+// ----------------------------------------------------
+app.post("/api/conversation/:id/choice", (req, res) => {
+  const convo = conversations.get(req.params.id);
+  if (!convo) {
+    return res.status(404).json({ error: "Conversation not found" });
+  }
+  const { choiceId } = req.body;
+  const label = toBotMessage(dialogue, convo.state).responseOptions.find((o) => o.id === choiceId)?.label;
+
+  const result = applyChoice(dialogue, convo.state, choiceId);
+  if (result.error) {
+    return res.status(400).json({ error: result.error });
+  }
+
+  const message = toBotMessage(dialogue, result.state);
+  convo.state = result.state;
+  convo.history.push({ sender: "user", text: label }, { sender: "turing", text: message.text });
+  res.json({ message, trust: result.state.trust });
+});
+
+// ----------------------------------------------------
+// DELETE /api/conversation/:id
+// End a conversation
+// ----------------------------------------------------
+app.delete("/api/conversation/:id", (req, res) => {
+  if (!conversations.delete(req.params.id)) {
+    return res.status(404).json({ error: "Conversation not found" });
+  }
+  res.json({ status: "deleted" });
 });
 
 app.listen(PORT, () => {
