@@ -15,9 +15,11 @@ const PORT = 3001;
 
 app.use(cors());
 app.use(express.json({ limit: "10kb" })); // reject very large request bodies (#50)
+app.use(express.static("public")); // serves images, e.g. /images/turing-placeholder.svg (Week 9)
 
-// Load the dialogue from disk (Week 8 lab pattern)
+// Load the dialogue and figure info from disk (Week 8 lab pattern)
 const dialogue = JSON.parse(fs.readFileSync("./data/turing.json", "utf8"));
+const figure = JSON.parse(fs.readFileSync("./data/figure.json", "utf8"));
 
 // Conversations in memory: id -> { state, history }
 const conversations = new Map();
@@ -28,6 +30,14 @@ const conversations = new Map();
 // ----------------------------------------------------
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
+});
+
+// ----------------------------------------------------
+// GET /api/figure
+// Info about Alan Turing for the Home and About pages
+// ----------------------------------------------------
+app.get("/api/figure", (req, res) => {
+  res.json(figure);
 });
 
 // ----------------------------------------------------

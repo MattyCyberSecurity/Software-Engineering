@@ -1,0 +1,28 @@
+{
+  "name": "Alan Turing",
+  "years": "1912–1954",
+  "setting": "Computing Machine Laboratory, University of Manchester, 1950",
+  "summary": "Mathematician, codebreaker and one of the founders of computer science. In 1936 he described the 'universal machine', the idea behind every modern computer. During the Second World War he led work at Bletchley Park to break German naval Enigma messages. In 1950 he asked 'Can machines think?' and proposed the Imitation Game, now known as the Turing Test.",
+  "portrait": "/images/turing-placeholder.svg",
+  "contentNote": "The timeline below includes Turing's prosecution for homosexuality and his death.",
+  "timeline": [
+    { "year": 1912, "event": "Born 23 June in Maida Vale, London." },
+    { "year": 1936, "event": "Publishes 'On Computable Numbers', describing the universal machine." },
+    { "year": 1939, "event": "Joins Bletchley Park; helps design the Bombe and leads Hut 8 against naval Enigma." },
+    { "year": 1946, "event": "Designs the ACE (Automatic Computing Engine) at the National Physical Laboratory." },
+    { "year": 1948, "event": "Moves to the University of Manchester to work on its computer." },
+    { "year": 1950, "event": "Publishes 'Computing Machinery and Intelligence', introducing the Imitation Game." },
+    { "year": 1952, "event": "Convicted of 'gross indecency' for a relationship with a man, which was then a crime in the UK. He accepted hormone treatment instead of prison. Publishes his work on morphogenesis." },
+    { "year": 1954, "event": "Dies on 7 June at his home in Wilmslow, aged 41. The inquest recorded suicide." },
+    { "year": 2009, "event": "The UK Prime Minister issues a public apology for his treatment." },
+    { "year": 2013, "event": "Receives a posthumous royal pardon." },
+    { "year": 2017, "event": "The 'Alan Turing law' pardons thousands of men convicted under the same laws." },
+    { "year": 2021, "event": "Appears on the Bank of England £50 note." }
+  ],
+  "sources": [
+    "Copeland, B. J. (Ed.). (2004). The essential Turing. Oxford University Press.",
+    "Hodges, A. (1983). Alan Turing: The enigma. Burnett Books.",
+    "Turing, A. M. (1936). On computable numbers, with an application to the Entscheidungsproblem. Proceedings of the London Mathematical Society, s2-42(1), 230–265.",
+    "Turing, A. M. (1950). Computing machinery and intelligence. Mind, 59(236), 433–460."
+  ]
+}
