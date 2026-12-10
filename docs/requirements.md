@@ -75,7 +75,7 @@ Arrive → read intro → begin conversation → choose topics → trust grows �
 ### 3. Cipher puzzle
 | ID | Requirement | Rationale | MoSCoW | Verified by |
 |---|---|---|---|---|
-| FR3.1 | The system should present a cipher puzzle that the user answers by typing text. | Turing-themed interaction (US3) | S | T-API-07 |
+| FR3.1 | The system should present a cipher puzzle that the user answers by choosing one of several buttons (changed from typed text, see #10). | Turing-themed interaction (US3) | S | T-API-07 |
 | FR3.2 | The system should accept puzzle answers regardless of letter case. | Forgiving input | S | T-ENG-07 |
 | FR3.3 | The system should provide a hint for the puzzle on request. | Avoids getting stuck | S | T-ENG-08 |
 | FR3.4 | The system should allow the user to skip the puzzle. | Avoids getting stuck | S | T-ENG-08 |
