@@ -14,7 +14,7 @@ const app = express();
 const PORT = 3001;
 
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: "10kb" })); // reject very large request bodies (#50)
 
 // Load the dialogue from disk (Week 8 lab pattern)
 const dialogue = JSON.parse(fs.readFileSync("./data/turing.json", "utf8"));
@@ -63,7 +63,11 @@ app.post("/api/conversation/:id/choice", (req, res) => {
   if (!convo) {
     return res.status(404).json({ error: "Conversation not found" });
   }
-  const { choiceId } = req.body;
+  // req.body is undefined when no JSON is sent, so fall back to {} (#50)
+  const { choiceId } = req.body || {};
+  if (typeof choiceId !== "string" || choiceId.length === 0 || choiceId.length > 50) {
+    return res.status(400).json({ error: "choiceId must be text of 1-50 characters" });
+  }
   const label = toBotMessage(dialogue, convo.state).responseOptions.find((o) => o.id === choiceId)?.label;
 
   const result = applyChoice(dialogue, convo.state, choiceId);
@@ -88,6 +92,33 @@ app.delete("/api/conversation/:id", (req, res) => {
   res.json({ status: "deleted" });
 });
 
-app.listen(PORT, () => {
-  console.log(`Turing API running at http://localhost:${PORT}`);
+// ----------------------------------------------------
+// Unknown routes: reply with JSON, not an HTML page (#50)
+// ----------------------------------------------------
+app.use((req, res) => {
+  res.status(404).json({ error: "Not found" });
 });
+
+// ----------------------------------------------------
+// Error handler: always JSON, never a stack trace (#50)
+// Express calls this when something throws, e.g. broken JSON
+// ----------------------------------------------------
+app.use((err, req, res, next) => {
+  if (err.type === "entity.parse.failed") {
+    return res.status(400).json({ error: "Request body must be valid JSON" });
+  }
+  if (err.type === "entity.too.large") {
+    return res.status(413).json({ error: "Request body is too large" });
+  }
+  console.error(err); // details stay in the server terminal only
+  res.status(500).json({ error: "Something went wrong" });
+});
+
+// Start the server (tests import the app and start it themselves)
+if (process.env.NODE_ENV !== "test") {
+  app.listen(PORT, () => {
+    console.log(`Turing API running at http://localhost:${PORT}`);
+  });
+}
+
+export default app;
