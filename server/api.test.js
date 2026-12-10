@@ -126,3 +126,10 @@ test("unknown routes return 404 JSON", async () => {
   assert.equal(response.status, 404);
   assert.deepEqual(await response.json(), { error: "Not found" });
 });
+
+test("T-SEC-06: CORS only allows the React app's origin", async () => {
+  const allowed = await fetch(base + "/health", { headers: { Origin: "http://localhost:5173" } });
+  assert.equal(allowed.headers.get("access-control-allow-origin"), "http://localhost:5173");
+  const other = await fetch(base + "/health", { headers: { Origin: "http://evil.example" } });
+  assert.notEqual(other.headers.get("access-control-allow-origin"), "http://evil.example");
+});

@@ -13,7 +13,9 @@ import { startConversation, applyChoice, toBotMessage } from "./engine.js";
 const app = express();
 const PORT = 3001;
 
-app.use(cors());
+// Only the React app (Vite dev server) may call this API from a browser (#3)
+const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || "http://localhost:5173";
+app.use(cors({ origin: CLIENT_ORIGIN }));
 app.use(express.json({ limit: "10kb" })); // reject very large request bodies (#50)
 app.use(express.static("public")); // serves images, e.g. /images/turing-placeholder.svg (Week 9)
 
