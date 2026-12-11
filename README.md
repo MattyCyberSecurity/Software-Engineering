@@ -10,7 +10,7 @@ Built with **React** (frontend) and **Express** (backend). The conversation is d
 | Member | Role |
 |---|---|
 | _Thomas Wright_ | Backend / API & Security |
-| _Matthew Adams_ | Frontend Integration, testing and project managment|
+| _Matthew Adams_ | Frontend Integration, testing and project management|
 | _Jake Austen_ | UI Design & Frontend |
 | _Mason Hood_ | Turing-Chat Prototype and Avatar Idea |
 
