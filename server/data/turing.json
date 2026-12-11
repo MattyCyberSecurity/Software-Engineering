@@ -4,9 +4,9 @@
     "startNode": "intro",
     "trust": { "start": 3, "min": 0, "max": 10 },
     "endings": [
-      { "node": "ending_reverse_test", "requires": { "trustMin": 7, "topics": ["imitation_game"] } },
-      { "node": "ending_friend", "requires": { "trustMin": 6 } },
-      { "node": "ending_polite", "requires": { "trustMin": 3 } },
+      { "node": "ending_reverse_test", "requires": { "trustMin": 8, "topics": ["imitation_game", "turing_machine"], "flags": ["solved_puzzle"] } },
+      { "node": "ending_friend", "requires": { "trustMin": 7, "topics": ["cambridge"] } },
+      { "node": "ending_polite", "requires": { "trustMin": 4 } },
       { "node": "ending_cold" }
     ]
   },
@@ -218,7 +218,7 @@
       "topic": "puzzle",
       "text": "Splendid, I do like a puzzle. Here's an easy one. Each letter has been shifted three places along the alphabet: KHOOR. What does it say?",
       "choices": [
-        { "id": "hello", "label": "HELLO", "next": "puzzle_right", "effects": { "trust": 2 } },
+        { "id": "hello", "label": "HELLO", "next": "puzzle_right", "effects": { "trust": 2, "setFlags": ["solved_puzzle"] } },
         { "id": "jelly", "label": "JELLY", "next": "puzzle_wrong" },
         { "id": "holly", "label": "HOLLY", "next": "puzzle_wrong" }
       ]
@@ -230,7 +230,7 @@
       "mood": "amused",
       "text": "Not quite! Take each letter back three places: K becomes H, H becomes E... Have another go.",
       "choices": [
-        { "id": "hello_retry", "label": "HELLO", "next": "puzzle_right", "effects": { "trust": 1 } },
+        { "id": "hello_retry", "label": "HELLO", "next": "puzzle_right", "effects": { "trust": 1, "setFlags": ["solved_puzzle"] } },
         { "id": "give_up", "label": "I give up.", "next": "hub" }
       ]
     },
@@ -276,7 +276,7 @@
       "speaker": "turing",
       "mood": "amused",
       "text": "Before you go, a question for you. We've been chatting for a good while now. How do you know you've been talking to a person, and not a rather clever machine? Do think about it. Good day!",
-      "ending": { "title": "The Reverse Turing Test", "summary": "You earned Turing's trust and talked about thinking machines, so he turned the test on you. (You were, in fact, talking to a program: our own hand-built one, with no AI involved.)" }
+      "ending": { "title": "The Reverse Turing Test", "summary": "You earned Turing's trust, explored his universal machine and the Imitation Game, and solved his puzzle, so he turned the test on you. (You were, in fact, talking to a program: our own hand-built one, with no AI involved.)" }
     },
     "ending_friend": {
       "id": "ending_friend",
@@ -284,7 +284,7 @@
       "speaker": "turing",
       "mood": "delighted",
       "text": "I must say, I've rather enjoyed this. Do come back, and bring a puzzle next time.",
-      "ending": { "title": "A Good Friend", "summary": "Turing warmed to you and shared a lot. Talk about the Imitation Game for a different ending." }
+      "ending": { "title": "A Good Friend", "summary": "Turing warmed to you and shared a lot. Explore his machine, the Imitation Game and his puzzle for a different ending." }
     },
     "ending_polite": {
       "id": "ending_polite",
@@ -292,7 +292,7 @@
       "speaker": "turing",
       "mood": "neutral",
       "text": "Well, good day to you. Mind the paper tape on your way out.",
-      "ending": { "title": "A Polite Goodbye", "summary": "A pleasant chat, but Turing kept his cards close. Be more curious to earn his trust." }
+      "ending": { "title": "A Polite Goodbye", "summary": "A pleasant chat, but Turing kept his cards close. Ask about his life as well as his work to become a friend." }
     },
     "ending_cold": {
       "id": "ending_cold",

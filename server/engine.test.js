@@ -65,9 +65,21 @@ test("T-ENG-09: low trust leads to the cold ending", () => {
   assert.equal(state.ended, true);
 });
 
-test("T-ENG-10: high trust + Imitation Game leads to the reverse Turing Test", () => {
-  const state = play(["polite", "can_think", "how_test", "are_you", "ha", "hub_leave"]);
+test("T-ENG-10: the reverse Turing Test needs trust 8, his machine, the Imitation Game and the puzzle (#49)", () => {
+  const state = play([
+    "polite", "how_know", "think_too", "how_test", "are_you", "ha", // machine + Imitation Game
+    "hub_puzzle", "hello", "back_chat", // solve the puzzle
+    "hub_leave",
+  ]);
   assert.equal(state.nodeId, "ending_reverse_test");
+});
+
+test("T-ENG-11: high trust alone no longer gives the reverse Turing Test (#49)", () => {
+  // This path reached the special ending before the balance fix
+  assert.equal(play(["polite", "can_think", "how_test", "are_you", "ha", "hub_leave"]).nodeId, "ending_polite");
+  // Talking about his personal life (Cambridge) as well makes him a friend
+  const friend = play(["polite", "can_think", "how_test", "are_you", "ha", "hub_cambridge", "back", "hub_leave"]);
+  assert.equal(friend.nodeId, "ending_friend");
 });
 
 test("no choices are accepted after an ending", () => {
