@@ -1,0 +1,254 @@
+/* Shared colours and typography */
+:root {
+  --background: #18241f;
+  --panel: #24372e;
+  --paper: #eee8d9;
+  --gold: #d2b97e;
+  --muted: #b8c5ba;
+  --line: #506359;
+  font-family: Arial, sans-serif;
+  color: var(--paper);
+  background: var(--background);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+h1, h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+}
+h1 {
+  font-size: clamp(26px, 4vw, 36px);
+  margin: 10px 0 0;
+}
+h2 {
+  font-size: 32px;
+  margin: 12px 0;
+}
+p {
+  line-height: 1.6;
+  color: var(--muted);
+}
+small {
+  font-family: monospace;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+a {
+  color: var(--gold);
+}
+button, input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  color: inherit;
+}
+button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 0 24px;
+}
+
+/* Website title */
+.brand {
+  padding-block: 24px;
+  border-bottom: 1px solid var(--line);
+  font-family: monospace;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: var(--gold);
+}
+.secondary {
+  padding: 14px 18px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  font-weight: bold;
+}
+.secondary:hover:not(:disabled) {
+  background: #35483b;
+}
+
+/* Chat layout and portrait */
+.chat-page {
+  padding: 24px 0;
+}
+.chat-layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.profile, .chat-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.profile, .chat-heading {
+  padding: 22px;
+}
+.portrait, .avatar {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--background);
+}
+.portrait {
+  aspect-ratio: 4 / 5;
+  margin: 14px 0 8px;
+  border: 4px solid var(--paper);
+}
+.portrait img, .avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 23%;
+}
+.credit {
+  font-size: 11px;
+}
+.avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+}
+.chat-heading {
+  border-bottom: 1px solid var(--line);
+}
+.transcript {
+  height: clamp(280px, 55vh, 650px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 24px;
+}
+.message {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  max-width: 90%;
+  flex-shrink: 0;
+}
+.bubble {
+  position: relative;
+  background: #192a22;
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  border-radius: 3px 12px 12px 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.bubble p {
+  margin: 8px 0 0;
+  color: inherit;
+  white-space: pre-wrap;
+}
+.bubble::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 15px;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  transform: rotate(45deg);
+  border-left: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+.user .bubble {
+  background: var(--paper);
+  color: var(--background);
+  border-radius: 12px 3px 12px 12px;
+}
+.user small {
+  color: var(--background);
+}
+.user .bubble::before {
+  left: auto;
+  right: -7px;
+  border: 0;
+}
+
+/* Message input */
+form {
+  padding: 18px 24px;
+  border-top: 1px solid var(--line);
+}
+label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.composer {
+  display: flex;
+  gap: 10px;
+}
+.composer input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  background: var(--background);
+  color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.composer input::placeholder {
+  color: var(--muted);
+}
+.send {
+  background: var(--gold);
+  color: var(--background);
+  border: 0;
+  border-radius: 5px;
+  width: 44px;
+  flex-shrink: 0;
+  font-size: 25px;
+}
+.disclaimer {
+  font-size: 12px;
+  text-align: center;
+  padding: 0 12px;
+}
+.error {
+  color: #ffd2cd;
+}
+
+/* Mobile layout */
+@media (max-width: 800px) {
+  .chat-layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .profile .portrait {
+    width: 90px;
+  }
+  .message {
+    max-width: 100%;
+  }
+  .transcript, form {
+    padding: 14px;
+  }
+  .avatar {
+    width: 32px;
+    height: 32px;
+  }
+}
