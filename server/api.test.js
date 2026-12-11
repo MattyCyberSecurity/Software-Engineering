@@ -79,6 +79,20 @@ test("unknown conversation id returns 404 JSON", async () => {
   assert.equal(body.error, "Conversation not found");
 });
 
+test("figure info includes a timeline and sources", async () => {
+  const body = await (await fetch(base + "/figure")).json();
+  assert.equal(body.name, "Alan Turing");
+  assert.ok(body.timeline.length > 5);
+  assert.ok(body.sources.length > 0);
+});
+
+test("the portrait image is served from public/", async () => {
+  const body = await (await fetch(base + "/figure")).json();
+  const image = await fetch(base.replace("/api", "") + body.portrait);
+  assert.equal(image.status, 200);
+  assert.match(image.headers.get("content-type"), /svg/);
+});
+
 // ---- Bad requests found in #50 ----
 
 test("T-SEC-01: missing body returns 400 JSON, not a crash", async () => {

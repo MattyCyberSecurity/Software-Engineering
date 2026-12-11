@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Placeholder portrait of Alan Turing">
+  <rect width="200" height="200" fill="#e9e1cf"/>
+  <circle cx="100" cy="78" r="38" fill="#5b4a3a"/>
+  <path d="M30 200c6-48 38-72 70-72s64 24 70 72z" fill="#5b4a3a"/>
+  <text x="100" y="190" font-family="Georgia, serif" font-size="13" text-anchor="middle" fill="#e9e1cf">A. M. Turing</text>
+</svg>
