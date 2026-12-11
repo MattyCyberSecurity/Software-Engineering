@@ -1,0 +1,114 @@
+// API tests: start the real Express app on a spare port and send requests with fetch.
+// Run with: npm test
+process.env.NODE_ENV = "test";
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+
+const { default: app } = await import("./server.js");
+let server;
+let base;
+
+before(() => {
+  server = app.listen(0); // port 0 = any free port
+  base = `http://localhost:${server.address().port}/api`;
+});
+after(() => server.close());
+
+/** Send a POST with a JSON body and return { status, body }. */
+async function post(path, body) {
+  const response = await fetch(base + path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: typeof body === "string" ? body : JSON.stringify(body),
+  });
+  return { status: response.status, body: await response.json() };
+}
+
+/** Start a conversation and return its id. */
+async function start() {
+  return (await post("/conversation", {})).body.id;
+}
+
+test("T-API-00: health check", async () => {
+  const response = await fetch(base + "/health");
+  assert.deepEqual(await response.json(), { status: "ok" });
+});
+
+test("T-API-01: starting a conversation returns Turing's opening line", async () => {
+  const { status, body } = await post("/conversation", {});
+  assert.equal(status, 201);
+  assert.ok(body.id);
+  assert.match(body.message.text, /Alan Turing/);
+  assert.equal(body.trust, 3);
+});
+
+test("T-API-02: a choice returns the next message and new trust", async () => {
+  const id = await start();
+  const { status, body } = await post(`/conversation/${id}/choice`, { choiceId: "polite" });
+  assert.equal(status, 200);
+  assert.equal(body.trust, 4);
+  assert.match(body.message.text, /Manchester machine/);
+});
+
+test("T-API-04 / T-SEC-04: a locked option cannot be chosen by calling the API directly", async () => {
+  const id = await start();
+  await post(`/conversation/${id}/choice`, { choiceId: "polite" });
+  await post(`/conversation/${id}/choice`, { choiceId: "else" }); // now at the hub, trust 4
+  const { status, body } = await post(`/conversation/${id}/choice`, { choiceId: "hub_war" });
+  assert.equal(status, 400);
+  assert.equal(body.error, "That option is locked");
+});
+
+test("T-API-05: a conversation can be resumed with its history", async () => {
+  const id = await start();
+  await post(`/conversation/${id}/choice`, { choiceId: "polite" });
+  const body = await (await fetch(`${base}/conversation/${id}`)).json();
+  assert.equal(body.history.length, 3); // Turing, user, Turing
+  assert.equal(body.history[1].sender, "user");
+});
+
+test("T-API-06: deleting a conversation, then it is gone", async () => {
+  const id = await start();
+  assert.equal((await fetch(`${base}/conversation/${id}`, { method: "DELETE" })).status, 200);
+  assert.equal((await fetch(`${base}/conversation/${id}`)).status, 404);
+});
+
+test("unknown conversation id returns 404 JSON", async () => {
+  const { status, body } = await post("/conversation/not-real/choice", { choiceId: "polite" });
+  assert.equal(status, 404);
+  assert.equal(body.error, "Conversation not found");
+});
+
+// ---- Bad requests found in #50 ----
+
+test("T-SEC-01: missing body returns 400 JSON, not a crash", async () => {
+  const id = await start();
+  const response = await fetch(`${base}/conversation/${id}/choice`, { method: "POST" });
+  assert.equal(response.status, 400);
+  assert.ok((await response.json()).error);
+});
+
+test("T-SEC-02: broken JSON returns 400 JSON without a stack trace", async () => {
+  const id = await start();
+  const { status, body } = await post(`/conversation/${id}/choice`, "{oops");
+  assert.equal(status, 400);
+  assert.equal(body.error, "Request body must be valid JSON");
+});
+
+test("T-SEC-03: choiceId must be short text", async () => {
+  const id = await start();
+  assert.equal((await post(`/conversation/${id}/choice`, { choiceId: 42 })).status, 400);
+  assert.equal((await post(`/conversation/${id}/choice`, { choiceId: "x".repeat(51) })).status, 400);
+});
+
+test("T-SEC-05: request bodies over 10kb are rejected", async () => {
+  const id = await start();
+  const { status } = await post(`/conversation/${id}/choice`, { choiceId: "x".repeat(20000) });
+  assert.equal(status, 413);
+});
+
+test("unknown routes return 404 JSON", async () => {
+  const response = await fetch(base + "/nothing");
+  assert.equal(response.status, 404);
+  assert.deepEqual(await response.json(), { error: "Not found" });
+});
