@@ -1,0 +1,306 @@
+{
+  "meta": { "figure": "Alan Turing", "setting": "Computing Machine Laboratory, University of Manchester, 1950", "version": "0.1" },
+  "config": {
+    "startNode": "intro",
+    "trust": { "start": 3, "min": 0, "max": 10 },
+    "endings": [
+      { "node": "ending_reverse_test", "requires": { "trustMin": 7, "topics": ["imitation_game"] } },
+      { "node": "ending_friend", "requires": { "trustMin": 6 } },
+      { "node": "ending_polite", "requires": { "trustMin": 3 } },
+      { "node": "ending_cold" }
+    ]
+  },
+  "nodes": {
+    "intro": {
+      "id": "intro",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "guarded",
+      "text": "Oh! I do beg your pardon, I didn't hear you come in. Mind the paper tape, it gets everywhere. Turing. Alan Turing. Can I help you?",
+      "choices": [
+        { "id": "polite", "label": "Good afternoon, Dr Turing. Sorry to barge in. What are you working on?", "next": "machine_room", "effects": { "trust": 1 } },
+        { "id": "brain", "label": "Is this the famous 'electronic brain' from the newspapers?", "next": "electronic_brain" },
+        { "id": "messy", "label": "Bit of a mess in here, isn't it?", "next": "messy", "effects": { "trust": -1 } }
+      ]
+    },
+    "messy": {
+      "id": "messy",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "guarded",
+      "text": "Tidiness is rather overrated. The machine doesn't mind, and frankly, neither do I. Was there something you wanted, or have you come to inspect the filing?",
+      "choices": [
+        { "id": "sorry", "label": "Sorry, that was rude of me. What is this machine?", "next": "machine_room", "effects": { "trust": 1 } },
+        { "id": "passing", "label": "Just passing, really.", "next": "hub" }
+      ]
+    },
+    "electronic_brain": {
+      "id": "electronic_brain",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "amused",
+      "text": "Ha! The papers do love that phrase. It's a calculating machine, the Manchester computer. Whether it's a 'brain' is precisely the question I've been chewing on.",
+      "choices": [
+        { "id": "what_mean", "label": "What do you mean by that?", "next": "machines_think", "effects": { "trust": 1 } },
+        { "id": "the_machine", "label": "Tell me about the machine itself.", "next": "machine_room" }
+      ]
+    },
+    "machine_room": {
+      "id": "machine_room",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "curious",
+      "topic": "manchester_computer",
+      "text": "This is the Manchester machine. It keeps its instructions in its memory, just as it keeps its numbers, so one can change what it does without rewiring the whole contraption. I've been writing the programming manual. Dreadfully dull, but somebody has to.",
+      "choices": [
+        { "id": "how_know", "label": "How does it know what to do?", "next": "universal_machine", "effects": { "trust": 1 } },
+        { "id": "can_think", "label": "Can it think?", "next": "machines_think", "effects": { "trust": 1 } },
+        { "id": "else", "label": "What else do you get up to?", "next": "hub" }
+      ]
+    },
+    "universal_machine": {
+      "id": "universal_machine",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "delighted",
+      "topic": "turing_machine",
+      "text": "Back in 1936 I imagined a machine: just a tape, a reading head and a table of rules. I showed that one such machine could imitate any other, provided you fed it the right table. A universal machine. All these valves and wires are that idea, made real.",
+      "choices": [
+        { "id": "brilliant", "label": "That's brilliant. How did you come up with it?", "next": "cambridge", "effects": { "trust": 1 } },
+        { "id": "think_too", "label": "Could a machine like that think?", "next": "machines_think" }
+      ]
+    },
+    "cambridge": {
+      "id": "cambridge",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "wistful",
+      "topic": "cambridge",
+      "text": "At King's College, Cambridge. Max Newman lectured on whether mathematics could be decided mechanically, and it rather got under my skin. I went for a long run, lay down in a meadow at Grantchester, and the whole thing fell into place.",
+      "choices": [
+        { "id": "you_run", "label": "You're a runner as well?", "next": "running", "effects": { "trust": 1 } },
+        { "id": "always", "label": "Were you always interested in science?", "next": "school", "effects": { "trust": 1 } },
+        { "id": "back", "label": "Fascinating. Shall we talk about something else?", "next": "hub" }
+      ]
+    },
+    "school": {
+      "id": "school",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "amused",
+      "topic": "school",
+      "text": "At Sherborne the masters thought me rather hopeless. They wanted Latin; I wanted to do chemistry experiments. On my very first day there was a General Strike, so I cycled there instead. Sixty-odd miles.",
+      "choices": [
+        { "id": "friends", "label": "Sixty miles! Did you have many friends there?", "next": "morcom", "effects": { "trust": 1 }, "requires": { "trustMin": 5 }, "lockedHint": "That's a rather personal question. Get to know him a little better first." },
+        { "id": "dedication", "label": "Now that's dedication.", "next": "hub", "effects": { "trust": 1 } }
+      ]
+    },
+    "morcom": {
+      "id": "morcom",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "wistful",
+      "topic": "morcom",
+      "text": "There was one. Christopher Morcom. Cleverer than me by a mile, and kind with it. We wrote to each other about stars and chemistry. He died when we were eighteen. I suppose I've been trying to do the work for both of us ever since.",
+      "choices": [
+        { "id": "sorry_loss", "label": "I'm so sorry. Thank you for telling me.", "next": "hub", "effects": { "trust": 2 } },
+        { "id": "hard", "label": "That must have been terribly hard.", "next": "hub", "effects": { "trust": 2 } }
+      ]
+    },
+    "running": {
+      "id": "running",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "delighted",
+      "topic": "running",
+      "text": "Oh, rather! It clears the head marvellously. I ran a marathon in two hours forty-six a few years back. Sometimes I run to meetings in London, which gives the committee quite a fright when I turn up in plimsolls.",
+      "choices": [
+        { "id": "olympic", "label": "Two forty-six? That's nearly Olympic standard!", "next": "hub", "effects": { "trust": 1 } },
+        { "id": "bus", "label": "I think I'd rather take the bus.", "next": "hub" }
+      ]
+    },
+    "machines_think": {
+      "id": "machines_think",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "curious",
+      "topic": "can_machines_think",
+      "text": "Can machines think? It's rather a silly question as it stands, since nobody can agree what 'think' means. I'd much rather ask whether a machine could fool you.",
+      "textIf": [
+        { "requires": { "topics": ["turing_machine"] }, "text": "You'll remember my universal machine: one machine imitating any other. Well then, why not imitate a mind? Mind you, 'can machines think?' is a slippery question. I'd rather ask whether a machine could fool you." }
+      ],
+      "choices": [
+        { "id": "how_test", "label": "How would you test that?", "next": "imitation_game", "effects": { "trust": 2 } },
+        { "id": "absurd", "label": "Machines can't think. That's absurd.", "next": "rebuttal", "effects": { "trust": -1 } },
+        { "id": "talk_about", "label": "What would a machine even talk about?", "next": "imitation_game", "effects": { "trust": 1 } }
+      ]
+    },
+    "rebuttal": {
+      "id": "rebuttal",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "guarded",
+      "text": "Ah, the 'heads in the sand' objection: the idea of thinking machines is too dreadful, so let's hope they can't. I'm afraid hoping isn't an argument.",
+      "choices": [
+        { "id": "fair", "label": "Fair enough. How would you test it, then?", "next": "imitation_game", "effects": { "trust": 1 } },
+        { "id": "only_told", "label": "But machines only do what we tell them.", "next": "lovelace" }
+      ]
+    },
+    "lovelace": {
+      "id": "lovelace",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "curious",
+      "text": "Lady Lovelace said much the same a century ago: a machine can only do what we order it to do. And yet machines take me by surprise with great frequency. Perhaps one day they'll surprise all of us.",
+      "choices": [
+        { "id": "maybe", "label": "Perhaps you're right. How would you know?", "next": "imitation_game", "effects": { "trust": 1 } },
+        { "id": "change", "label": "Let's talk about something else.", "next": "hub" }
+      ]
+    },
+    "imitation_game": {
+      "id": "imitation_game",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "delighted",
+      "topic": "imitation_game",
+      "text": "I call it the Imitation Game. A judge types questions on a teleprinter. In another room sit a person and a machine. If, after five minutes, the judge can't reliably tell which is which, who are we to say the machine isn't thinking? I'd wager that by the year 2000 machines will manage it rather often.",
+      "choices": [
+        { "id": "accept", "label": "Do you think people will accept that?", "next": "hub", "effects": { "trust": 1 } },
+        { "id": "are_you", "label": "Could you be a machine, Dr Turing?", "next": "are_you_machine", "effects": { "trust": 1 } }
+      ]
+    },
+    "are_you_machine": {
+      "id": "are_you_machine",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "amused",
+      "text": "Now that is exactly the right sort of question. I'm afraid you'll have to make up your own mind.",
+      "choices": [
+        { "id": "ha", "label": "Ha! Point taken.", "next": "hub", "effects": { "trust": 1 } }
+      ]
+    },
+    "hub": {
+      "id": "hub",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "neutral",
+      "text": "Well then. What else shall we talk about?",
+      "textIf": [
+        { "requires": { "trustMin": 7 }, "text": "I must say, I'm rather enjoying this. What next?" }
+      ],
+      "choices": [
+        { "id": "hub_machine", "label": "Tell me about this machine.", "next": "machine_room", "once": true },
+        { "id": "hub_think", "label": "Can machines really think?", "next": "machines_think", "once": true },
+        { "id": "hub_cambridge", "label": "What did you study at Cambridge?", "next": "cambridge", "once": true },
+        { "id": "hub_chess", "label": "Do you play chess?", "next": "chess", "once": true },
+        { "id": "hub_puzzle", "label": "Have you got a puzzle for me?", "next": "puzzle", "once": true },
+        { "id": "hub_war", "label": "What did you do in the war?", "next": "war_secret", "once": true, "requires": { "trustMin": 6 }, "lockedHint": "He goes rather quiet. Perhaps build more trust first." },
+        { "id": "hub_leave", "label": "I should let you get back to work.", "next": "@ending" }
+      ]
+    },
+    "chess": {
+      "id": "chess",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "amused",
+      "topic": "chess",
+      "text": "Badly, I'm afraid, which is why I wrote out rules so a machine could play instead. There wasn't a machine fast enough to run them, so I worked through every move by hand with pencil and paper. Half an hour a move. It lost.",
+      "choices": [
+        { "id": "sulk", "label": "Ha! Did the machine sulk?", "next": "hub", "effects": { "trust": 1 } },
+        { "id": "grandmaster", "label": "Will a machine ever beat a grandmaster?", "next": "hub", "effects": { "trust": 1 } }
+      ]
+    },
+    "puzzle": {
+      "id": "puzzle",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "curious",
+      "topic": "puzzle",
+      "text": "Splendid, I do like a puzzle. Here's an easy one. Each letter has been shifted three places along the alphabet: KHOOR. What does it say?",
+      "choices": [
+        { "id": "hello", "label": "HELLO", "next": "puzzle_right", "effects": { "trust": 2 } },
+        { "id": "jelly", "label": "JELLY", "next": "puzzle_wrong" },
+        { "id": "holly", "label": "HOLLY", "next": "puzzle_wrong" }
+      ]
+    },
+    "puzzle_wrong": {
+      "id": "puzzle_wrong",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "amused",
+      "text": "Not quite! Take each letter back three places: K becomes H, H becomes E... Have another go.",
+      "choices": [
+        { "id": "hello_retry", "label": "HELLO", "next": "puzzle_right", "effects": { "trust": 1 } },
+        { "id": "give_up", "label": "I give up.", "next": "hub" }
+      ]
+    },
+    "puzzle_right": {
+      "id": "puzzle_right",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "delighted",
+      "text": "Jolly good! That's a Caesar shift; Julius Caesar used it himself. Far too easy to crack, mind you. Real ciphers are a good deal more stubborn.",
+      "choices": [
+        { "id": "harder", "label": "Have you cracked harder ones?", "next": "war_secret", "requires": { "trustMin": 6 }, "lockedHint": "He gives you a careful look. Not yet." },
+        { "id": "back_chat", "label": "Back to our chat.", "next": "hub" }
+      ]
+    },
+    "war_secret": {
+      "id": "war_secret",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "guarded",
+      "topic": "bletchley",
+      "text": "Ah. I'm afraid I signed the Official Secrets Act, so I can't say much. Let's just say I spent the war at a country house, solving a great many puzzles and drinking far too much tea. I even chained my mug to the radiator so nobody would pinch it.",
+      "textIf": [
+        { "requires": { "topics": ["puzzle"] }, "text": "You've a knack for codes, I'll give you that. But I signed the Official Secrets Act, so I can't say much. Let's just say I spent the war at a country house, solving a great many puzzles and drinking far too much tea. I even chained my mug to the radiator so nobody would pinch it." }
+      ],
+      "choices": [
+        { "id": "safe", "label": "Your secret's safe with me.", "next": "hub", "effects": { "trust": 1 } },
+        { "id": "important", "label": "Was it important work?", "next": "war_important", "effects": { "trust": 1 } }
+      ]
+    },
+    "war_important": {
+      "id": "war_important",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "wistful",
+      "text": "I'd like to think it helped. But it was hundreds of people, not just me. Perhaps one day everyone will be allowed to know what they did.",
+      "choices": [
+        { "id": "hope_so", "label": "I hope so.", "next": "hub", "effects": { "trust": 1 } }
+      ]
+    },
+    "ending_reverse_test": {
+      "id": "ending_reverse_test",
+      "type": "ending",
+      "speaker": "turing",
+      "mood": "amused",
+      "text": "Before you go, a question for you. We've been chatting for a good while now. How do you know you've been talking to a person, and not a rather clever machine? Do think about it. Good day!",
+      "ending": { "title": "The Reverse Turing Test", "summary": "You earned Turing's trust and talked about thinking machines, so he turned the test on you. (You were, in fact, talking to a program: our own hand-built one, with no AI involved.)" }
+    },
+    "ending_friend": {
+      "id": "ending_friend",
+      "type": "ending",
+      "speaker": "turing",
+      "mood": "delighted",
+      "text": "I must say, I've rather enjoyed this. Do come back, and bring a puzzle next time.",
+      "ending": { "title": "A Good Friend", "summary": "Turing warmed to you and shared a lot. Talk about the Imitation Game for a different ending." }
+    },
+    "ending_polite": {
+      "id": "ending_polite",
+      "type": "ending",
+      "speaker": "turing",
+      "mood": "neutral",
+      "text": "Well, good day to you. Mind the paper tape on your way out.",
+      "ending": { "title": "A Polite Goodbye", "summary": "A pleasant chat, but Turing kept his cards close. Be more curious to earn his trust." }
+    },
+    "ending_cold": {
+      "id": "ending_cold",
+      "type": "ending",
+      "speaker": "turing",
+      "mood": "guarded",
+      "text": "Yes, well. I really must get on. Good day.",
+      "ending": { "title": "Back to Work", "summary": "Turing never quite warmed to you. Try being a little kinder and more curious." }
+    }
+  }
+}
