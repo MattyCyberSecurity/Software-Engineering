@@ -276,7 +276,7 @@
       "speaker": "turing",
       "mood": "amused",
       "text": "Before you go, a question for you. We've been chatting for a good while now. How do you know you've been talking to a person, and not a rather clever machine? Do think about it. Good day!",
-      "ending": { "title": "The Reverse Turing Test", "summary": "You earned Turing's trust and talked about thinking machines, so he turned the test on you. (You were, in fact, talking to a program: our own hand-built one, with no AI involved.)" }
+      "ending": { "title": "The Reverse Turing Test", "summary": "You earned Turing's trust, explored his universal machine and the Imitation Game, and solved his puzzle, so he turned the test on you. (You were, in fact, talking to a program: our own hand-built one, with no AI involved.)" }
     },
     "ending_friend": {
       "id": "ending_friend",
@@ -284,7 +284,7 @@
       "speaker": "turing",
       "mood": "delighted",
       "text": "I must say, I've rather enjoyed this. Do come back, and bring a puzzle next time.",
-      "ending": { "title": "A Good Friend", "summary": "Turing warmed to you and shared a lot. Talk about the Imitation Game for a different ending." }
+      "ending": { "title": "A Good Friend", "summary": "Turing warmed to you and shared a lot. Explore his machine, the Imitation Game and his puzzle for a different ending." }
     },
     "ending_polite": {
       "id": "ending_polite",
@@ -292,7 +292,7 @@
       "speaker": "turing",
       "mood": "neutral",
       "text": "Well, good day to you. Mind the paper tape on your way out.",
-      "ending": { "title": "A Polite Goodbye", "summary": "A pleasant chat, but Turing kept his cards close. Be more curious to earn his trust." }
+      "ending": { "title": "A Polite Goodbye", "summary": "A pleasant chat, but Turing kept his cards close. Ask about his life as well as his work to become a friend." }
     },
     "ending_cold": {
       "id": "ending_cold",
