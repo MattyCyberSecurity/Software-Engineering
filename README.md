@@ -16,14 +16,28 @@ Built with **React** (frontend) and **Express** (backend). The conversation is d
 
 ## Project structure
 ```
-/client   React app (Vite)
+/client   React app (Vite), adapted from Jake's original in /frontend
+/frontend Jake's original React front end (kept for credit and history)
 /server   Express API + conversation engine + JSON data
 /docs     Requirements, architecture, API contract, decisions, meeting notes, dev log
 /experiments  Spikes: small tests of ideas (not part of the final app)
 ```
 
 ## Getting started
-_(Setup instructions are added as the client and server are scaffolded.)_
+Needs Node 20 or later. Run the commands **inside `server/` and `client/`** (the files in the repository root are an early prototype and are not the app).
+
+```bash
+# 1. API (port 3001)
+cd server
+npm install
+npm start
+
+# 2. Client (port 5173), in a second terminal
+cd client
+npm install
+npm run dev
+```
+Open http://localhost:5173. Tests: `npm test` in either folder. More detail: [SERVER_README.md](SERVER_README.md) and [client/CLIENT_README.md](client/CLIENT_README.md).
 
 ## Documentation
 - [Coding conventions (from our lectures/labs)](docs/coding-conventions.md)
