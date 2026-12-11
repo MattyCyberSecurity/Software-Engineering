@@ -106,6 +106,55 @@ export function applyChoice(data, state, choiceId) {
 }
 
 /**
+ * Check the dialogue data for mistakes before the server uses it, e.g. a choice
+ * pointing to a node that doesn't exist or a node nobody can reach.
+ * @param {object} data - Conversation data
+ * @param {number} [maxChoices=7] - Most options per node (Miller's law, 7 ± 2)
+ * @returns {string[]} a list of problems (empty if the data is fine)
+ */
+export function validateData(data, maxChoices = 7) {
+  const problems = [];
+  const nodes = data.nodes;
+  const endingIds = data.config.endings.map((e) => e.node);
+  if (!nodes[data.config.startNode]) problems.push(`Start node "${data.config.startNode}" is missing`);
+
+  for (const id of endingIds) {
+    if (!nodes[id] || nodes[id].type !== "ending") problems.push(`Ending "${id}" is missing or not an ending`);
+  }
+
+  for (const [id, node] of Object.entries(nodes)) {
+    if (node.id !== id) problems.push(`Node "${id}" has the wrong id "${node.id}"`);
+    const choices = node.choices || [];
+    if (choices.length > maxChoices) problems.push(`Node "${id}" has more than ${maxChoices} options`);
+    if (node.type === "dialogue" && !choices.some((c) => !c.requires)) {
+      problems.push(`Node "${id}" has no option that is always open, so the user could get stuck`);
+    }
+    const seen = new Set();
+    for (const c of choices) {
+      if (seen.has(c.id)) problems.push(`Node "${id}" uses the option id "${c.id}" twice`);
+      seen.add(c.id);
+      if (c.next !== "@ending" && !nodes[c.next]) problems.push(`Option "${id}:${c.id}" goes to missing node "${c.next}"`);
+    }
+  }
+
+  // Every node should be reachable from the start ("@ending" can lead to any ending)
+  const reached = new Set();
+  const toVisit = [data.config.startNode];
+  while (toVisit.length > 0) {
+    const id = toVisit.pop();
+    if (reached.has(id) || !nodes[id]) continue;
+    reached.add(id);
+    for (const c of nodes[id].choices || []) {
+      toVisit.push(...(c.next === "@ending" ? endingIds : [c.next]));
+    }
+  }
+  for (const id of Object.keys(nodes)) {
+    if (!reached.has(id)) problems.push(`Node "${id}" can never be reached`);
+  }
+  return problems;
+}
+
+/**
  * Build the message the client is allowed to see. Hides next ids and effects,
  * and marks options that are still locked (Week 9 lecture "responseOptions").
  * @param {object} data - Conversation data
