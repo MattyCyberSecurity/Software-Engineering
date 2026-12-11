@@ -8,7 +8,7 @@ import express from "express";
 import cors from "cors";
 import fs from "fs";
 import crypto from "crypto";
-import { startConversation, applyChoice, toBotMessage } from "./engine.js";
+import { startConversation, applyChoice, toBotMessage, validateData } from "./engine.js";
 
 const app = express();
 const PORT = 3001;
@@ -22,6 +22,13 @@ app.use(express.static("public")); // serves images, e.g. /images/turing-placeho
 // Load the dialogue and figure info from disk (Week 8 lab pattern)
 const dialogue = JSON.parse(fs.readFileSync("./data/turing.json", "utf8"));
 const figure = JSON.parse(fs.readFileSync("./data/figure.json", "utf8"));
+
+// Stop straight away if the dialogue file has mistakes, rather than failing mid-conversation (#17)
+const problems = validateData(dialogue);
+if (problems.length > 0) {
+  console.error("turing.json has problems:\n- " + problems.join("\n- "));
+  process.exit(1);
+}
 
 // Conversations in memory: id -> { state, history }
 const conversations = new Map();
