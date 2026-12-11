@@ -1,0 +1,12 @@
+# Dependabot checks our npm packages and GitHub Actions once a week
+# and opens a pull request when an update or security fix is available (#14).
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/server"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
