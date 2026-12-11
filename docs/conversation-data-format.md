@@ -1,17 +1,26 @@
-# Conversation Data Format (v0.1 – DRAFT)
+# Conversation Data Format (v1.0)
 
-> Owned by Matty (engine), with Member 4 (content). The dialogue lives in `server/data/turing.json`.
-> Member 4 writes dialogue in a shared doc/spreadsheet; Matty converts it to this format.
+> The dialogue lives in `server/data/turing.json`. This page describes the format **as the engine actually uses it** (`server/engine.js`). The flow is drawn in [conversation-flow.md](conversation-flow.md).
+> Changed from the v0.1 draft:
+> - the puzzle is ordinary dialogue with buttons, with no `puzzle` node type or typed answers (#10)
+> - requirements use `topics`, not `discussed_…` flags
+> - the validator caps options at 7
 
 ## File structure
 ```json
 {
-  "meta": { "figure": "Alan Turing", "setting": "Manchester, 1950", "version": "0.1" },
-  "config": { "startNode": "intro", "trust": { "start": 3, "min": 0, "max": 10 } },
-  "nodes": {
-    "intro": { ... },
-    "turing_test_intro": { ... }
-  }
+  "meta": { "figure": "Alan Turing", "setting": "Computing Machine Laboratory, University of Manchester, 1950", "version": "0.2" },
+  "config": {
+    "startNode": "intro",
+    "trust": { "start": 3, "min": 0, "max": 10 },
+    "endings": [
+      { "node": "ending_reverse_test", "requires": { "trustMin": 8, "topics": ["imitation_game", "turing_machine"], "flags": ["solved_puzzle"] } },
+      { "node": "ending_friend", "requires": { "trustMin": 7, "topics": ["cambridge"] } },
+      { "node": "ending_polite", "requires": { "trustMin": 4 } },
+      { "node": "ending_cold" }
+    ]
+  },
+  "nodes": { "intro": { }, "machine_room": { } }
 }
 ```
 
@@ -19,89 +28,74 @@
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `id` | string | ✔ | Unique; must match its key in `nodes` |
-| `type` | `"dialogue"` \| `"puzzle"` \| `"ending"` | ✔ | How the engine and UI treat it |
-| `speaker` | `"turing"` \| `"narrator"` | ✔ | Who is speaking |
-| `text` | string | ✔ | What is said |
-| `textIf` | array | | Alternative text when conditions are met (e.g. refer back to a topic) |
-| `mood` | string | | `neutral`, `curious`, `guarded`, `delighted`, `amused`, `wistful` |
-| `topic` | string | | Topic ID, added to `topicsDiscussed` when the node is visited |
-| `choices` | Choice[] | ✔ for dialogue | 2–4 recommended |
-| `puzzle` | Puzzle | ✔ for puzzle | See below |
-| `ending` | `{ title, summary }` | ✔ for ending | See below |
+| `type` | `"dialogue"` \| `"ending"` | ✔ | An ending finishes the conversation |
+| `speaker` | `"turing"` | ✔ | Who is speaking |
+| `text` | string | ✔ | What Turing says |
+| `textIf` | `{ requires, text }[]` | | Alternative text; the first one whose `requires` is met is used (topic memory) |
+| `mood` | string | ✔ | `neutral`, `curious`, `guarded`, `delighted`, `amused` or `wistful`; sent to the client for the portrait |
+| `topic` | string | | Added to the state's `topics` when the node is visited |
+| `choices` | Choice[] | ✔ for dialogue | **At most 7** (Miller's law); at least one with no `requires` |
+| `ending` | `{ title, summary }` | ✔ for ending | Shown on the ending screen; the summary hints at other endings |
 
 ## Choice
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `id` | string | ✔ | Unique within the node |
+| `id` | string | ✔ | Unique within the node; this is the `choiceId` the client sends |
 | `label` | string | ✔ | Button text (what the user says) |
-| `next` | string | ✔ | ID of the next node, or `"@ending"` to let the engine pick the ending |
-| `effects` | `{ trust?: number, setFlags?: string[] }` | | Changes applied when chosen |
-| `requires` | `{ trustMin?: number, flags?: string[], notFlags?: string[] }` | | Choice is locked unless all conditions are met |
-| `lockedHint` | string | | Shown when the choice is locked |
-| `once` | boolean | | Hide after the user has picked it once |
+| `next` | string | ✔ | Next node id, or `"@ending"` to let the engine pick the ending |
+| `effects` | `{ trust?: number, setFlags?: string[] }` | | Applied when chosen; trust is kept within 0–10 |
+| `requires` | `{ trustMin?: number, flags?: string[], topics?: string[] }` | | Locked unless **all** conditions are met |
+| `lockedHint` | string | | Shown on a locked button |
+| `once` | boolean | | Hidden after it has been picked once (used in the hub) |
 
-## Puzzle
+## Example
 ```json
-"puzzle": {
-  "prompt": "Decode this: KHOOR",
-  "answers": ["hello"],
-  "hint": "Each letter has been shifted forward by three.",
-  "onCorrect": { "next": "puzzle_solved", "effects": { "trust": 2, "setFlags": ["solved_cipher"] } },
-  "onSkip":    { "next": "puzzle_skipped" },
-  "maxAttempts": 3
-}
-```
-Answers are compared trimmed and case-insensitively, and are **never sent to the client**.
-
-## Ending selection (`"@ending"`)
-The engine checks `config.endings` in order and uses the first match:
-```json
-"endings": [
-  { "node": "ending_reverse_test", "requires": { "trustMin": 7, "flags": ["discussed_imitation_game"] } },
-  { "node": "ending_friend",       "requires": { "trustMin": 6 } },
-  { "node": "ending_polite",       "requires": { "trustMin": 3 } },
-  { "node": "ending_cold" }
-]
-```
-
-## Full example
-```json
-"turing_test_intro": {
-  "id": "turing_test_intro",
+"hub": {
+  "id": "hub",
   "type": "dialogue",
   "speaker": "turing",
-  "mood": "curious",
-  "topic": "imitation_game",
-  "text": "I've been pondering a question: can machines think? Rather a silly question, really. Better to ask whether a machine could fool you.",
-  "textIf": [
-    { "requires": { "flags": ["discussed_turing_machine"] },
-      "text": "You'll remember my universal machine. Well, I've been wondering whether such a machine could think." }
-  ],
+  "mood": "neutral",
+  "text": "Well then. What else shall we talk about?",
+  "textIf": [{ "requires": { "trustMin": 7 }, "text": "I must say, I'm rather enjoying this. What next?" }],
   "choices": [
-    { "id": "how_test", "label": "How would you test that?", "next": "imitation_game",
-      "effects": { "trust": 1, "setFlags": ["discussed_imitation_game"] } },
-    { "id": "absurd", "label": "Machines can't think. That's absurd.", "next": "turing_rebuttal",
-      "effects": { "trust": -1 } },
-    { "id": "war", "label": "What did you do in the war?", "next": "war_secret",
-      "requires": { "trustMin": 6 }, "lockedHint": "He seems guarded. Build more trust first." }
+    { "id": "hub_puzzle", "label": "Have you got a puzzle for me?", "next": "puzzle", "once": true },
+    { "id": "hub_war", "label": "What did you do in the war?", "next": "war_secret", "once": true,
+      "requires": { "trustMin": 6 }, "lockedHint": "He goes rather quiet. Perhaps build more trust first." },
+    { "id": "hub_leave", "label": "I should let you get back to work.", "next": "@ending" }
   ]
 }
 ```
 
-## Conversation state (server-side, per session)
+## The puzzle (as buttons)
+The cipher puzzle is three nodes:
+- `puzzle`: decode *KHOOR*
+- `puzzle_wrong`: retry or give up
+- `puzzle_right`: the answer was correct
+
+The correct buttons set the flag `solved_puzzle`. Only `{ id, label }` is sent to the client, so the browser can't see which answer is correct (`docs/security.md`, threat 8).
+
+## Ending selection (`"@ending"`)
+The engine checks `config.endings` **in order** and uses the first one whose `requires` is met. The last ending has no requirements, so there is always a fallback. The rules were balanced by measuring 10,000 random playthroughs (#49).
+
+## Conversation state (kept on the server, never trusted from the client)
 ```json
-{ "currentNode": "turing_test_intro", "trust": 4, "flags": ["discussed_turing_machine"],
-  "topicsDiscussed": ["early_life", "turing_machine"], "chosen": ["intro:hello"],
-  "history": [ { "speaker": "user", "text": "Hello" } ], "puzzleAttempts": 0, "ended": false }
+{ "nodeId": "hub", "trust": 6, "flags": ["solved_puzzle"],
+  "topics": ["manchester_computer", "turing_machine", "puzzle"],
+  "chosen": ["intro:polite", "hub:hub_puzzle"], "ended": false }
 ```
+`server.js` also keeps a `history` list for each conversation, so it can be resumed (`GET /api/conversation/:id`).
 
-## Validation rules (enforced by `validateData()` at startup and in tests)
-1. `config.startNode` exists.
-2. Every `next` / `onCorrect.next` / `onSkip.next` / ending `node` points to an existing node (or is `"@ending"`).
-3. Every node is reachable from `startNode`.
-4. Choice IDs are unique within each node.
-5. Every dialogue node has at least one choice that is always available, so the user can never be soft-locked.
-6. At least one ending has no requirements (a fallback).
+## Validation rules (`validateData()`, run at server startup and in `data.test.js`)
+1. `config.startNode` exists, and every ending in `config.endings` exists and has `type: "ending"`.
+2. Every node's `id` matches its key.
+3. Every `next` points to an existing node or is `"@ending"`.
+4. Every node can be reached from the start.
+5. Option ids are unique within a node.
+6. Every dialogue node has an option with no `requires`, so nobody gets stuck.
+7. No node has more than 7 options.
 
-## Topics (proposed)
-`early_life`, `morcom`, `turing_machine`, `bletchley` (locked), `ace_computer`, `manchester_mark1`, `imitation_game`, `chess`, `running`, `morphogenesis`
+## Topics in use
+- His machine and work: `manchester_computer`, `turing_machine`, `programming`, `music`, `morphogenesis`
+- Thinking machines: `can_machines_think`, `imitation_game`, `objections`, `consciousness`, `godel`, `learning`
+- His life: `cambridge`, `school`, `morcom`, `running`, `princeton`, `bicycle`
+- Other: `chess`, `puzzle`, `bletchley`
