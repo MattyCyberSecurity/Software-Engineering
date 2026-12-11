@@ -1,5 +1,5 @@
 {
-  "meta": { "figure": "Alan Turing", "setting": "Computing Machine Laboratory, University of Manchester, 1950", "version": "0.1" },
+  "meta": { "figure": "Alan Turing", "setting": "Computing Machine Laboratory, University of Manchester, 1950", "version": "0.2" },
   "config": {
     "startNode": "intro",
     "trust": { "start": 3, "min": 0, "max": 10 },
@@ -55,6 +55,8 @@
       "choices": [
         { "id": "how_know", "label": "How does it know what to do?", "next": "universal_machine", "effects": { "trust": 1 } },
         { "id": "can_think", "label": "Can it think?", "next": "machines_think", "effects": { "trust": 1 } },
+        { "id": "see_program", "label": "Could you show me how you give it instructions?", "next": "programming", "effects": { "trust": 1 } },
+        { "id": "use_for", "label": "What will you use it for?", "next": "morphogenesis", "effects": { "trust": 1 } },
         { "id": "else", "label": "What else do you get up to?", "next": "hub" }
       ]
     },
@@ -80,6 +82,7 @@
       "choices": [
         { "id": "you_run", "label": "You're a runner as well?", "next": "running", "effects": { "trust": 1 } },
         { "id": "always", "label": "Were you always interested in science?", "next": "school", "effects": { "trust": 1 } },
+        { "id": "abroad", "label": "Did you ever study anywhere else?", "next": "princeton", "effects": { "trust": 1 } },
         { "id": "back", "label": "Fascinating. Shall we talk about something else?", "next": "hub" }
       ]
     },
@@ -166,7 +169,8 @@
       "text": "I call it the Imitation Game. A judge types questions on a teleprinter. In another room sit a person and a machine. If, after five minutes, the judge can't reliably tell which is which, who are we to say the machine isn't thinking? I'd wager that by the year 2000 machines will manage it rather often.",
       "choices": [
         { "id": "accept", "label": "Do you think people will accept that?", "next": "hub", "effects": { "trust": 1 } },
-        { "id": "are_you", "label": "Could you be a machine, Dr Turing?", "next": "are_you_machine", "effects": { "trust": 1 } }
+        { "id": "are_you", "label": "Could you be a machine, Dr Turing?", "next": "are_you_machine", "effects": { "trust": 1 } },
+        { "id": "objections", "label": "Surely plenty of people will object?", "next": "objections", "effects": { "trust": 1 } }
       ]
     },
     "are_you_machine": {
@@ -267,7 +271,138 @@
       "mood": "wistful",
       "text": "I'd like to think it helped. But it was hundreds of people, not just me. Perhaps one day everyone will be allowed to know what they did.",
       "choices": [
-        { "id": "hope_so", "label": "I hope so.", "next": "hub", "effects": { "trust": 1 } }
+        { "id": "hope_so", "label": "I hope so.", "next": "hub", "effects": { "trust": 1 } },
+        { "id": "lighter", "label": "Were there any lighter moments?", "next": "bicycle", "effects": { "trust": 1 } }
+      ]
+    },
+    "programming": {
+      "id": "programming",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "delighted",
+      "topic": "programming",
+      "text": "One punches the instructions onto this paper tape, in teleprinter code. The machine counts in thirty-twos, so you learn to read the symbols as numbers. Rather like learning a new alphabet. My colleagues complain, but I find it perfectly natural.",
+      "choices": [
+        { "id": "mistakes", "label": "What happens if you make a mistake?", "next": "programming_bugs", "effects": { "trust": 1 } },
+        { "id": "noise", "label": "Does it make any noise?", "next": "hooter", "effects": { "trust": 1 } },
+        { "id": "sounds_hard", "label": "That sounds terribly hard.", "next": "hub" }
+      ]
+    },
+    "programming_bugs": {
+      "id": "programming_bugs",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "amused",
+      "text": "Then it does exactly what you told it, which is seldom what you meant. One spends far more time hunting for one's own mistakes than writing the thing in the first place. I suspect that will always be true of programming.",
+      "choices": [
+        { "id": "true", "label": "I suspect you're right.", "next": "hub", "effects": { "trust": 1 } }
+      ]
+    },
+    "hooter": {
+      "id": "hooter",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "amused",
+      "topic": "music",
+      "text": "It has a hooter, so it can tell us when it has finished. If you make it hoot at just the right rhythm you get a steady note. Somebody will have it playing a tune before long, mark my words. Probably the National Anthem.",
+      "choices": [
+        { "id": "music", "label": "A musical machine! Could it compose?", "next": "sonnet", "effects": { "trust": 1 } },
+        { "id": "hoot_back", "label": "Let's talk about something else.", "next": "hub" }
+      ]
+    },
+    "objections": {
+      "id": "objections",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "curious",
+      "topic": "objections",
+      "text": "Oh, they will. I listed nine objections in my paper and tried to answer each one. Some people simply hope machines can't think, because the alternative is too dreadful. I call that the 'heads in the sand' objection.",
+      "choices": [
+        { "id": "feelings", "label": "But a machine can't have feelings.", "next": "sonnet" },
+        { "id": "maths_limits", "label": "Doesn't mathematics prove machines have limits?", "next": "godel", "effects": { "trust": 1 } },
+        { "id": "learn", "label": "Could a machine learn, like a person does?", "next": "child_machine", "effects": { "trust": 1 } },
+        { "id": "obj_back", "label": "I see. Shall we move on?", "next": "hub" }
+      ]
+    },
+    "sonnet": {
+      "id": "sonnet",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "guarded",
+      "topic": "consciousness",
+      "text": "Professor Jefferson said much the same last year: no machine equals a brain until it can write a sonnet because of the feelings it felt. But I can't be certain you feel anything either. We all politely assume that everyone else thinks. Why not extend the courtesy to a machine that behaves as if it does?",
+      "choices": [
+        { "id": "fair_point", "label": "That's a fair point, actually.", "next": "hub", "effects": { "trust": 1 } },
+        { "id": "not_same", "label": "It still isn't the same.", "next": "hub", "effects": { "trust": -1 } }
+      ]
+    },
+    "godel": {
+      "id": "godel",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "delighted",
+      "topic": "godel",
+      "text": "Gödel showed there are questions any given machine will get wrong, or never answer. Quite true! But people get things wrong all the time and nobody says they can't think. There may be a man cleverer than any given machine, but then there may be another machine cleverer still.",
+      "choices": [
+        { "id": "humbling", "label": "So we're not so special after all?", "next": "hub", "effects": { "trust": 1 } }
+      ]
+    },
+    "child_machine": {
+      "id": "child_machine",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "curious",
+      "topic": "learning",
+      "text": "That's exactly what I propose. Instead of building a grown-up mind, build a child's mind and educate it, with rewards and punishments, as one teaches a child. It won't have legs, mind you, so one couldn't ask it to go out and fill the coal scuttle.",
+      "choices": [
+        { "id": "teach", "label": "Who would be its teacher?", "next": "hub", "effects": { "trust": 1 } },
+        { "id": "ha_school", "label": "Ha! I suppose not.", "next": "hub", "effects": { "trust": 1 } }
+      ]
+    },
+    "morphogenesis": {
+      "id": "morphogenesis",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "curious",
+      "topic": "morphogenesis",
+      "text": "My new hobby horse is biology, of all things. How does a ball of identical cells know to grow into a daisy, or a leopard's spots? I think simple chemicals spreading and reacting could do it, and the machine can do the sums that are far too long by hand.",
+      "choices": [
+        { "id": "patterns", "label": "Are there patterns in nature, then?", "next": "fir_cones", "effects": { "trust": 1 } },
+        { "id": "bio_back", "label": "Biology? I thought you were a mathematician!", "next": "hub" }
+      ]
+    },
+    "fir_cones": {
+      "id": "fir_cones",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "delighted",
+      "text": "Everywhere! Count the spirals on a fir cone or a sunflower head and you get the Fibonacci numbers: five, eight, thirteen, twenty-one. I've started collecting them. My colleagues think I've gone quite mad.",
+      "choices": [
+        { "id": "count_cones", "label": "I'll have to count some myself.", "next": "hub", "effects": { "trust": 1 } }
+      ]
+    },
+    "princeton": {
+      "id": "princeton",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "neutral",
+      "topic": "princeton",
+      "text": "Princeton, in America, for two years before the war. I did my doctorate under Alonzo Church, who had answered the same question as me in a completely different way. The Americans were very kind, though I never got used to how they make tea.",
+      "choices": [
+        { "id": "tea", "label": "What's wrong with American tea?", "next": "hub", "effects": { "trust": 1 } },
+        { "id": "prin_back", "label": "Let's talk about something else.", "next": "hub" }
+      ]
+    },
+    "bicycle": {
+      "id": "bicycle",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "amused",
+      "topic": "bicycle",
+      "text": "My bicycle chain kept coming off. Rather than mend it, I counted the turns of the pedals and got off just before it was due to slip. People thought me peculiar. I also wore a gas mask when cycling in June, for the hay fever. That didn't help.",
+      "choices": [
+        { "id": "fix_it", "label": "Why not just fix the chain?", "next": "hub", "effects": { "trust": 1 } },
+        { "id": "peculiar", "label": "That is a bit peculiar.", "next": "hub" }
       ]
     },
     "ending_reverse_test": {
