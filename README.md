@@ -38,8 +38,8 @@ _(Setup instructions are added as the client and server are scaffolded.)_
 ## How we work
 1. Every task is a GitHub issue, assigned and labelled.
 2. Create a branch per issue: `feature/<issue#>-short-name`, `fix/...`, `docs/...`.
-3. Open a PR using the template; at least one teammate reviews before merging.
-4. `main` is protected. CI must pass.
+3. Open a PR using the template; a teammate reviews and comments where possible.
+4. CI runs on every PR and must pass before merging.
 
 ## AI use
-AI tools were used to help with planning and code; see the report's AI acknowledgement section. The core conversational logic is the team's own implementation.
+AI tools were used to help with planning and code, including Claude to help build the React client and review the backend; see the report's AI acknowledgement section. The core conversational logic is the team's own implementation.
