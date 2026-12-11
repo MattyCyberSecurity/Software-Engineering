@@ -4,9 +4,9 @@
     "startNode": "intro",
     "trust": { "start": 3, "min": 0, "max": 10 },
     "endings": [
-      { "node": "ending_reverse_test", "requires": { "trustMin": 7, "topics": ["imitation_game"] } },
-      { "node": "ending_friend", "requires": { "trustMin": 6 } },
-      { "node": "ending_polite", "requires": { "trustMin": 3 } },
+      { "node": "ending_reverse_test", "requires": { "trustMin": 8, "topics": ["imitation_game", "turing_machine"], "flags": ["solved_puzzle"] } },
+      { "node": "ending_friend", "requires": { "trustMin": 7, "topics": ["cambridge"] } },
+      { "node": "ending_polite", "requires": { "trustMin": 4 } },
       { "node": "ending_cold" }
     ]
   },
@@ -218,7 +218,7 @@
       "topic": "puzzle",
       "text": "Splendid, I do like a puzzle. Here's an easy one. Each letter has been shifted three places along the alphabet: KHOOR. What does it say?",
       "choices": [
-        { "id": "hello", "label": "HELLO", "next": "puzzle_right", "effects": { "trust": 2 } },
+        { "id": "hello", "label": "HELLO", "next": "puzzle_right", "effects": { "trust": 2, "setFlags": ["solved_puzzle"] } },
         { "id": "jelly", "label": "JELLY", "next": "puzzle_wrong" },
         { "id": "holly", "label": "HOLLY", "next": "puzzle_wrong" }
       ]
@@ -230,7 +230,7 @@
       "mood": "amused",
       "text": "Not quite! Take each letter back three places: K becomes H, H becomes E... Have another go.",
       "choices": [
-        { "id": "hello_retry", "label": "HELLO", "next": "puzzle_right", "effects": { "trust": 1 } },
+        { "id": "hello_retry", "label": "HELLO", "next": "puzzle_right", "effects": { "trust": 1, "setFlags": ["solved_puzzle"] } },
         { "id": "give_up", "label": "I give up.", "next": "hub" }
       ]
     },
