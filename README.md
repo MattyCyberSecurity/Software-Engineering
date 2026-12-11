@@ -9,10 +9,10 @@ Built with **React** (frontend) and **Express** (backend). The conversation is d
 ## Team
 | Member | Role |
 |---|---|
-| _(name)_ | Backend / API & Security |
-| _(name)_ | Conversation Engine & Data |
-| _(name)_ | UI Design & Frontend |
-| _(name)_ | Content, UX & Accessibility |
+| _Thomas Wright_ | Backend / API & Security |
+| _Matthew Adams_ | Frontend Integration, testing and project managment|
+| _Jake Austen_ | UI Design & Frontend |
+| _Mason Hood_ | Turing-Chat Prototype and Avatar Idea |
 
 ## Project structure
 ```
