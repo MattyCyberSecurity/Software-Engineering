@@ -20,6 +20,7 @@ export default function TrustMeter({ trust, max = 10 }) {
       <p className="trust-text">
         {trust} / {max}
       </p>
+      <p className="trust-hint">The more Alan trusts you, the more he will talk about.</p>
     </div>
   );
 }
