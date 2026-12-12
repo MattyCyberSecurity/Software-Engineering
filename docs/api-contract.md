@@ -51,6 +51,7 @@ Ends the conversation (e.g. "Start again").
 → `400 { "error": "Request body must be valid JSON" }`
 → `413 { "error": "Request body is too large" }` (over 10 kb)
 → `404 { "error": "Not found" }` (unknown route)
+→ `503 { "error": "The server is busy, please try again later" }` (`POST /api/conversation` when 1,000 conversations are open; idle ones are deleted after 1 hour)
 → `500 { "error": "Something went wrong" }` (details are logged on the server only)
 
 ---

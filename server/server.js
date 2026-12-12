@@ -30,8 +30,31 @@ if (problems.length > 0) {
   process.exit(1);
 }
 
-// Conversations in memory: id -> { state, history }
+// Conversations in memory: id -> { state, history, lastActive }
 const conversations = new Map();
+
+/**
+ * Limits that stop the in-memory Map growing forever (threat table in docs/security.md).
+ * Exported so the tests can use small values.
+ * @type {{max: number, ttlMs: number}}
+ */
+export const limits = { max: 1000, ttlMs: 60 * 60 * 1000 }; // 1000 conversations, 1 hour idle
+
+/**
+ * Delete conversations that have been idle for longer than the time limit.
+ * @returns {number} how many were removed
+ */
+export function pruneExpired() {
+  const cutoff = Date.now() - limits.ttlMs;
+  let removed = 0;
+  for (const [id, convo] of conversations) {
+    if (convo.lastActive < cutoff) {
+      conversations.delete(id);
+      removed++;
+    }
+  }
+  return removed;
+}
 
 // ----------------------------------------------------
 // GET /api/health
@@ -54,10 +77,14 @@ app.get("/api/figure", (req, res) => {
 // Start a new conversation with Turing
 // ----------------------------------------------------
 app.post("/api/conversation", (req, res) => {
+  pruneExpired();
+  if (conversations.size >= limits.max) {
+    return res.status(503).json({ error: "The server is busy, please try again later" });
+  }
   const id = crypto.randomUUID();
   const state = startConversation(dialogue);
   const message = toBotMessage(dialogue, state);
-  conversations.set(id, { state, history: [{ sender: "turing", text: message.text }] });
+  conversations.set(id, { state, history: [{ sender: "turing", text: message.text }], lastActive: Date.now() });
   res.status(201).json({ id, message, trust: state.trust });
 });
 
@@ -96,6 +123,7 @@ app.post("/api/conversation/:id/choice", (req, res) => {
 
   const message = toBotMessage(dialogue, result.state);
   convo.state = result.state;
+  convo.lastActive = Date.now();
   convo.history.push({ sender: "user", text: label }, { sender: "turing", text: message.text });
   res.json({ message, trust: result.state.trust });
 });
