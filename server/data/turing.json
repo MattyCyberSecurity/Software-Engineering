@@ -1,5 +1,5 @@
 {
-  "meta": { "figure": "Alan Turing", "setting": "Computing Machine Laboratory, University of Manchester, 1950", "version": "0.2" },
+  "meta": { "figure": "Alan Turing", "setting": "Computing Machine Laboratory, University of Manchester, 1950", "version": "0.3" },
   "config": {
     "startNode": "intro",
     "trust": { "start": 3, "min": 0, "max": 10 },
@@ -245,6 +245,7 @@
       "mood": "delighted",
       "text": "Jolly good! That's a Caesar shift; Julius Caesar used it himself. Far too easy to crack, mind you. Real ciphers are a good deal more stubborn.",
       "choices": [
+        { "id": "machine_cipher", "label": "Could a machine make a more stubborn cipher?", "next": "cipher_machines" },
         { "id": "harder", "label": "Have you cracked harder ones?", "next": "war_secret", "requires": { "trustMin": 6 }, "lockedHint": "He gives you a careful look. Not yet." },
         { "id": "back_chat", "label": "Back to our chat.", "next": "hub" }
       ]
@@ -261,7 +262,8 @@
       ],
       "choices": [
         { "id": "safe", "label": "Your secret's safe with me.", "next": "hub", "effects": { "trust": 1 } },
-        { "id": "important", "label": "Was it important work?", "next": "war_important", "effects": { "trust": 1 } }
+        { "id": "important", "label": "Was it important work?", "next": "war_important", "effects": { "trust": 1 } },
+        { "id": "cipher_machine", "label": "Was it a cipher machine, by any chance?", "next": "enigma_hypothetical", "effects": { "trust": 1 } }
       ]
     },
     "war_important": {
@@ -403,6 +405,42 @@
       "choices": [
         { "id": "fix_it", "label": "Why not just fix the chain?", "next": "hub", "effects": { "trust": 1 } },
         { "id": "peculiar", "label": "That is a bit peculiar.", "next": "hub" }
+      ]
+    },
+    "cipher_machines": {
+      "id": "cipher_machines",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "curious",
+      "topic": "codes",
+      "text": "Ah, now that is where it gets interesting. One could build a machine with wheels inside it, each turn of a wheel changing the alphabet, so the same letter comes out differently every time. Far more stubborn than a Caesar shift. Mind you, anything a machine can scramble, another machine can unscramble.",
+      "choices": [
+        { "id": "war_link", "label": "Is that what you worked on in the war?", "next": "enigma_hypothetical", "requires": { "trustMin": 6 }, "lockedHint": "He gives you a careful look. Not yet." },
+        { "id": "cm_back", "label": "Back to our chat.", "next": "hub" }
+      ]
+    },
+    "enigma_hypothetical": {
+      "id": "enigma_hypothetical",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "guarded",
+      "topic": "enigma",
+      "text": "I couldn't possibly say. But hypothetically, suppose a cipher machine had three wheels chosen from five, and a plugboard besides. The number of settings runs to about a hundred and fifty-eight million million million. No room of clerks could try them all. One would need a machine to do the trying.",
+      "choices": [
+        { "id": "how_beat", "label": "So how would you ever beat it?", "next": "enigma_weakness", "effects": { "trust": 1 } },
+        { "id": "big_number", "label": "That is an enormous number.", "next": "hub" }
+      ]
+    },
+    "enigma_weakness": {
+      "id": "enigma_weakness",
+      "type": "dialogue",
+      "speaker": "turing",
+      "mood": "amused",
+      "topic": "enigma",
+      "text": "Hypothetically, a machine that never lets a letter stand for itself has a flaw, because one can rule things out. And people are creatures of habit. If every message began with a weather report, one would know a good deal of the text in advance. Then one builds a machine to test the guesses faster than anyone could by hand.",
+      "choices": [
+        { "id": "important_work", "label": "Was that important work?", "next": "war_important", "effects": { "trust": 1 } },
+        { "id": "ew_back", "label": "Back to our chat.", "next": "hub" }
       ]
     },
     "ending_reverse_test": {
