@@ -20,11 +20,12 @@ Built with **React** (frontend) and **Express** (backend). The conversation is d
 /frontend Jake's original React front end (kept for credit and history)
 /server   Express API + conversation engine + JSON data
 /docs     Requirements, architecture, API contract, decisions, meeting notes, dev log
+/archive  Mason's early prototype (credit and history, not the submitted app)
 /experiments  Spikes: small tests of ideas (not part of the final app)
 ```
 
 ## Getting started
-Needs Node 20 or later. Run the commands **inside `server/` and `client/`** (the files in the repository root are an early prototype and are not the app).
+Needs Node 20 or later. Run the commands **inside `server/` and `client/`**.
 
 ```bash
 # 1. API (port 3001)
