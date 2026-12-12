@@ -1,5 +1,7 @@
 # Team Kick-off Plan (session or online call)
 
+> Plan for the 26 Nov library session, kept as a record. Its checklists were used on the day and not updated afterwards; progress is tracked in GitHub issues and `docs/dev-log.md`.
+
 **Goal:** leave the session with the repo running, decisions agreed, every issue assigned, and the first PR merged. Everyone should have made at least one commit.
 
 **Assumed length:** about 3 hours. If you have less time, shorten Block 5.

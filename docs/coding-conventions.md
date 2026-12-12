@@ -102,7 +102,7 @@ We extend it with our own fields (`mood`, `trust`, `locked`) rather than inventi
 ---
 
 ## 4. Conversation design (Week 9 lecture)
-- We use a **guided** conversation (buttons or quick replies), not "type anything". This gives lower cognitive load, predictable responses, and the system "looks capable and intentional". There is one small free-text input, used only for the cipher puzzle.
+- We use a **guided** conversation (buttons or quick replies), not "type anything". This gives lower cognitive load, predictable responses, and the system "looks capable and intentional". The cipher puzzle also uses buttons, so there is no free-text input.
 - Meet chatbot **mental models**: message bubbles, clear turn-taking, a typing indicator, remembering context (topics already discussed), consistent persona.
 - **Persona is part of the interface:** 1950s colour, typography and tone must all match Turing.
 - Plan the **conversational flow**: how it starts, how the user knows what to ask, how to change direction, what happens on unexpected input, and how it ends.

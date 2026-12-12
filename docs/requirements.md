@@ -1,6 +1,6 @@
 # Requirements – Alan Turing Interactive Conversation
 
-> **Status: DRAFT.** To be reviewed and prioritised by the whole team (library session).
+> **Status:** baseline requirements from the planning phase, refined during development (see `docs/dev-log.md`).
 > Wording follows the Week 3 lecture: **shall** = mandatory (Must), **should** = recommended (Should), **may** = optional (Could), **will** = statement of fact.
 > Each requirement is **atomic, verifiable, traceable, consistent and clear**. "Verified by" links it to a test (T-…) or manual check (M-…).
 
@@ -8,7 +8,7 @@
 - **Gather:** coursework brief and rubric, team discussion, review of comparable experiences (museum guides, interactive fiction, messaging-app chatbots)
 - **Analyse:** personas and a user journey map (below) to clarify who the users are and what they need
 - **Specify:** atomic "shall/should/may" statements with MoSCoW priority
-- **Validate:** checked with peers and refined after prototype and user testing (recorded in `docs/meetings/` and `docs/dev-log.md`)
+- **Validate:** checked with peers and refined after prototype and user testing (recorded in `docs/dev-log.md`)
 
 ---
 
@@ -31,7 +31,7 @@
 - *Frustrations:* small text, unclear buttons
 - *Context:* laptop at home, unhurried
 
-## User journey (summary; full map in `docs/journey-map.png`)
+## User journey (summary)
 Arrive → read intro → begin conversation → choose topics → trust grows → unlock secret topic → attempt cipher puzzle → reach ending → read "About Alan Turing" → restart a different path
 
 ## User stories (with acceptance criteria)
