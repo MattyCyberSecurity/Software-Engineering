@@ -8,7 +8,7 @@ export default function App() {
   return (
     <>
       <header className="container brand">
-        <span>THE TURING FILES</span>
+        <span>THE TURING FILES<span className="stamp">MANCHESTER · 1950</span></span>
         <nav aria-label="Main">
           <NavLink to="/" end>Chat</NavLink>
           <NavLink to="/about">About</NavLink>

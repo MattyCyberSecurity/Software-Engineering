@@ -461,3 +461,37 @@ summary {
   font-size: 0.8rem;
   opacity: 0.85;
 }
+
+/* 1950s look (user-testing feedback): Alan's messages read like typed paper notes */
+.stamp {
+  margin-left: 14px;
+  padding: 2px 8px;
+  border: 1px solid var(--gold);
+  font-size: 11px;
+  font-weight: normal;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+.message:not(.user) .bubble {
+  background-color: #efe6cf;
+  color: #1c241f;
+  border-color: #b9a77a;
+}
+.message:not(.user) .bubble::before {
+  border-color: #b9a77a;
+}
+.message:not(.user) .bubble small {
+  color: #5b4a1c;
+}
+.message:not(.user) .bubble p {
+  font-family: "American Typewriter", "Courier New", Courier, monospace;
+  line-height: 1.55;
+}
+.user .bubble {
+  background: #2b4338;
+  color: var(--paper);
+  border: 1px solid var(--gold);
+}
+.user small {
+  color: var(--gold);
+}
