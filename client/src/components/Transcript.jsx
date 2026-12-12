@@ -14,7 +14,7 @@ export default function Transcript({ messages, loading }) {
   }, [messages, loading]);
 
   return (
-    <div className="transcript" ref={box} role="log" aria-label="Conversation history">
+    <div className="transcript" ref={box} role="log" aria-label="Conversation history" tabIndex={0}>
       {messages.map((message, index) => (
         <Message key={index} message={message} />
       ))}
