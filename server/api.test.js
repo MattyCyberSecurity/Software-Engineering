@@ -4,7 +4,7 @@ process.env.NODE_ENV = "test";
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 
-const { default: app } = await import("./server.js");
+const { default: app, limits, pruneExpired } = await import("./server.js");
 let server;
 let base;
 
@@ -132,4 +132,24 @@ test("T-SEC-06: CORS only allows the React app's origin", async () => {
   assert.equal(allowed.headers.get("access-control-allow-origin"), "http://localhost:5173");
   const other = await fetch(base + "/health", { headers: { Origin: "http://evil.example" } });
   assert.notEqual(other.headers.get("access-control-allow-origin"), "http://evil.example");
+});
+
+test("T-SEC-07: the server refuses new conversations when full", async () => {
+  const original = limits.max;
+  limits.max = 0;
+  const { status, body } = await post("/conversation", {});
+  limits.max = original;
+  assert.equal(status, 503);
+  assert.ok(body.error);
+});
+
+test("T-SEC-08: idle conversations expire", async () => {
+  const id = await start();
+  const original = limits.ttlMs;
+  limits.ttlMs = -1; // everything counts as idle
+  const removed = pruneExpired();
+  limits.ttlMs = original;
+  assert.ok(removed >= 1);
+  const response = await fetch(`${base}/conversation/${id}`);
+  assert.equal(response.status, 404);
 });

@@ -24,7 +24,7 @@ The app has no logins, payments or personal data, so the main risks are **bad in
 
 We chose not to fix these because of the deadline. They are recorded honestly for the report:
 
-- **Conversations are kept in memory.** They are lost when the server restarts, and the `Map` grows if someone starts thousands of conversations. A real deployment would use a database and delete old conversations (e.g. after 1 hour).
+- **Conversations are kept in memory.** They are lost when the server restarts. A real deployment would use a database. The growth risk is now handled: the server keeps at most 1,000 conversations, deletes any idle for 1 hour, and replies `503` when full (tests T-SEC-07 and T-SEC-08).
 - **No rate limiting.** One user could send many requests quickly. A package such as `express-rate-limit` would fix this.
 - **No HTTPS locally.** Fine for `localhost`; a deployed version would sit behind HTTPS.
 
