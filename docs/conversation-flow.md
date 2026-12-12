@@ -1,6 +1,6 @@
 # Conversation Flow
 
-How a conversation with Turing moves from the introduction to one of four endings. The diagrams are drawn by GitHub from the [Mermaid](https://mermaid.js.org/) text below; the data itself is `server/data/turing.json` (36 nodes, checked by `validateData()`, #17).
+How a conversation with Turing moves from the introduction to one of four endings. The diagrams are drawn by GitHub from the [Mermaid](https://mermaid.js.org/) text below; the data itself is `server/data/turing.json` (39 nodes, checked by `validateData()`, #17). The figures below were drawn when it had 36; the three later nodes (`cipher_machines`, `enigma_hypothetical`, `enigma_weakness`) add the optional codes and Enigma branch.
 
 ## Figure 1: Overview
 
@@ -75,7 +75,7 @@ flowchart TD
 Every node and option in `turing.json`. Numbers are trust changes; dotted arrows are locked until the trust shown.
 
 <details>
-<summary>Show the full map (36 nodes, 77 options)</summary>
+<summary>Show the full map (first 36 nodes, 77 options)</summary>
 
 ```mermaid
 flowchart LR

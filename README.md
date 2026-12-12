@@ -19,7 +19,7 @@ Built with **React** (frontend) and **Express** (backend). The conversation is d
 /client   React app (Vite), adapted from Jake's original in /frontend
 /frontend Jake's original React front end (kept for credit and history)
 /server   Express API + conversation engine + JSON data
-/docs     Requirements, architecture, API contract, decisions, meeting notes, dev log
+/docs     Requirements, architecture, API contract, decisions, dev log
 /archive  Mason's early prototype (credit and history, not the submitted app)
 /experiments  Spikes: small tests of ideas (not part of the final app)
 ```

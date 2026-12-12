@@ -1,4 +1,4 @@
-# Architecture (v0.2 – DRAFT)
+# Architecture (v0.2)
 
 Follows the client/server structure from the Week 9 lab (`basic-chat`), extended for our conversation engine.
 
