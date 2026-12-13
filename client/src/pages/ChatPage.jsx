@@ -5,6 +5,7 @@ import ProfilePanel from "../components/ProfilePanel.jsx";
 import Transcript from "../components/Transcript.jsx";
 import ChoiceButtons from "../components/ChoiceButtons.jsx";
 import EndingCard from "../components/EndingCard.jsx";
+import TuringAvatar from "../components/TuringAvatar.jsx"; // by Mason Hood
 
 /** The conversation page: presentation only, the logic is in useChat. */
 export default function ChatPage() {
@@ -57,6 +58,7 @@ export default function ChatPage() {
 
         <p className="disclaimer">Historical reconstruction · Not authentic quotations.</p>
       </div>
+      <TuringAvatar isThinking={state.loading} />
     </section>
   );
 }
