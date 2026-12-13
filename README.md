@@ -1,60 +1,16 @@
-# Conversations with Alan Turing
+# React + Vite
 
-An interactive conversational experience with Alan Turing, set at Manchester University in 1950. Users talk to Turing through choices that change his trust, unlock topics, and lead to different endings.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-Built with **React** (frontend) and **Express** (backend). The conversation is driven by **structured JSON data and our own application logic**; no LLM is used for the core conversation.
+Currently, two official plugins are available:
 
-> Software Engineering coursework, Bournemouth University, 2026–27.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Team
-| Member | Role |
-|---|---|
-| _Thomas Wright_ | Backend / API & Security |
-| _Matthew Adams_ | Frontend Integration, testing and project management|
-| _Jake Austen_ | UI Design & Frontend |
-| _Mason Hood_ | Turing-Chat Prototype and Avatar Idea |
+## React Compiler
 
-## Project structure
-```
-/client   React app (Vite), adapted from Jake's original in /frontend
-/frontend Jake's original React front end (kept for credit and history)
-/server   Express API + conversation engine + JSON data
-/docs     Requirements, architecture, API contract, decisions, dev log
-/archive  Mason's early prototype (credit and history, not the submitted app)
-/experiments  Spikes: small tests of ideas (not part of the final app)
-```
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Getting started
-Needs Node 20 or later. Run the commands **inside `server/` and `client/`**.
+## Expanding the ESLint configuration
 
-```bash
-# 1. API (port 3001)
-cd server
-npm install
-npm start
-
-# 2. Client (port 5173), in a second terminal
-cd client
-npm install
-npm run dev
-```
-Open http://localhost:5173. Tests: `npm test` in either folder. More detail: [SERVER_README.md](SERVER_README.md) and [client/CLIENT_README.md](client/CLIENT_README.md).
-
-## Documentation
-- [Coding conventions (from our lectures/labs)](docs/coding-conventions.md)
-- [Requirements](docs/requirements.md)
-- [Architecture](docs/architecture.md)
-- [API contract](docs/api-contract.md)
-- [Conversation data format](docs/conversation-data-format.md)
-- [Design decisions](docs/decisions.md)
-- [Backlog](docs/backlog.md)
-- [Development log](docs/dev-log.md)
-
-## How we work
-1. Every task is a GitHub issue, assigned and labelled.
-2. Create a branch per issue: `feature/<issue#>-short-name`, `fix/...`, `docs/...`.
-3. Open a PR using the template; a teammate reviews and comments where possible.
-4. CI runs on every PR and must pass before merging.
-
-## AI use
-AI tools were used to help with planning and code, including Claude to help build the React client and review the backend; see the report's AI acknowledgement section. The core conversational logic is the team's own implementation.
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
